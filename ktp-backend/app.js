@@ -55,20 +55,30 @@ app.use((err, req, res, next) => {
 
 const { autoSeedDatabase } = require('./autoSeed');
 
-// Sinkronisasi database dan jalankan server
-async function startServer() {
-  try {
-    await sequelize.authenticate();
-    console.log('Koneksi ke database berhasil.');
-    
-    // Otomatis seeding jika database baru pertama kali dijalankan / kosong
-    await autoSeedDatabase();
+// Sinkronisasi database dan jalankan server dengan retry mechanism
+async function startServer(maxRetries = 12, retryDelayMs = 3000) {
+  let retries = maxRetries;
+  while (retries > 0) {
+    try {
+      await sequelize.authenticate();
+      console.log('Koneksi ke database berhasil.');
+      
+      // Otomatis seeding jika database baru pertama kali dijalankan / kosong
+      await autoSeedDatabase();
 
-    app.listen(PORT, () => {
-      console.log(`Server KTS Backend berjalan di http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error('Gagal terkoneksi ke database atau menjalankan server:', error);
+      app.listen(PORT, () => {
+        console.log(`Server KTS Backend berjalan di http://localhost:${PORT}`);
+      });
+      return;
+    } catch (error) {
+      console.error(`[DB-Init] Menunggu koneksi database (${retries}x percobaan lagi):`, error.message);
+      retries -= 1;
+      if (retries === 0) {
+        console.error('[DB-Init] Gagal terhubung ke database setelah beberapa kali percobaan.');
+        process.exit(1);
+      }
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    }
   }
 }
 
