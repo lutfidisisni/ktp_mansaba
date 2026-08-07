@@ -11,10 +11,11 @@ const env = process.env.NODE_ENV || 'development';
 const configJson = require(__dirname + '/../config/config.json')[env];
 
 const dbConfig = {
-  username: process.env.DB_USER || configJson.username,
-  password: process.env.DB_PASSWORD || configJson.password,
+  username: process.env.DB_USER !== undefined ? process.env.DB_USER : configJson.username,
+  password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : configJson.password,
   database: process.env.DB_NAME || configJson.database,
   host: process.env.DB_HOST || configJson.host,
+  port: process.env.DB_PORT || configJson.port || 3306,
   dialect: process.env.DB_DIALECT || configJson.dialect,
   logging: env === 'development' ? console.log : false,
   ...(configJson.dialectOptions && { dialectOptions: configJson.dialectOptions }) // for SSL etc.

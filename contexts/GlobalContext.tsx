@@ -2,8 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Student, Kelas, CardSettings, PrintStudent } from '../types';
 import Swal from 'sweetalert2';
 
-const API_BASE_URL = 'https://apiktp.manubanyuputih.id/api/v1';
-const ASSET_BASE_URL = 'https://apiktp.manubanyuputih.id'; // For images served by backend
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL !== undefined ? import.meta.env.VITE_API_BASE_URL : '/api/v1');
+const ASSET_BASE_URL = (import.meta.env.VITE_ASSET_BASE_URL !== undefined ? import.meta.env.VITE_ASSET_BASE_URL : ''); // For images served by backend
 
 // Helper to create a deep copy (still useful for local manipulations before sending to API)
 const deepCopy = <T,>(obj: T): T => JSON.parse(JSON.stringify(obj));

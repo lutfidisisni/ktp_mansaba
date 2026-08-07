@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & Archives
+.env
+.env.local
+ktp-backend/.env
+ktp-backend/node_modules
+*.sql.gz
+

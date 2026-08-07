@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+ktp-backend/node_modules
+ktp-backend/uploads
+db_ktp_db_20260803_013103_mysql_data.sql.gz

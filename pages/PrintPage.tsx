@@ -126,8 +126,8 @@ const PrintPage: React.FC = () => {
     if (relativePath.startsWith('http') || relativePath.startsWith('data:')) {
       return relativePath;
     }
-    const ASSET_BASE_URL_FROM_CONTEXT = 'https://apiktp.manubanyuputih.id';
-    return `${ASSET_BASE_URL_FROM_CONTEXT}/${relativePath.replace(/^\//, '')}`;
+    const ASSET_BASE_URL_FROM_CONTEXT = import.meta.env.VITE_ASSET_BASE_URL !== undefined ? import.meta.env.VITE_ASSET_BASE_URL : '';
+    return ASSET_BASE_URL_FROM_CONTEXT ? `${ASSET_BASE_URL_FROM_CONTEXT}/${relativePath.replace(/^\//, '')}` : `/${relativePath.replace(/^\//, '')}`;
   };
 
   const getImageFormat = (imageUrl?: string): 'PNG' | 'JPEG' => {

@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  ktp-db:
+    image: mariadb:10.11
+    container_name: ktp-mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-hPb4MhBA3aCErd8s}
+      MYSQL_DATABASE: ${DB_NAME:-ktp_db}
+      MYSQL_USER: ${DB_USER:-ktp_db}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-hPb4MhBA3aCErd8s}
+    volumes:
+      - ktp_db_data:/var/lib/mysql
+      - ./init-db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - ktp-network
+
+  ktp-backend:
+    build:
+      context: ./ktp-backend
+      dockerfile: Dockerfile
+    container_name: ktp-backend
+    restart: always
+    environment:
+      PORT: 3006
+      NODE_ENV: production
+      DB_HOST: ktp-db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-ktp_db}
+      DB_PASSWORD: ${DB_PASSWORD:-hPb4MhBA3aCErd8s}
+      DB_NAME: ${DB_NAME:-ktp_db}
+      DB_DIALECT: mysql
+      JWT_SECRET: ${JWT_SECRET:-ktp_mansaba_super_secret_jwt_key_2026}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+    volumes:
+      - ktp_uploads:/app/uploads
+    depends_on:
+      ktp-db:
+        condition: service_healthy
+    networks:
+      - ktp-network
+
+  ktp-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ktp-frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-8095}:80"
+    depends_on:
+      - ktp-backend
+    networks:
+      - ktp-network
+
+volumes:
+  ktp_db_data:
+    driver: local
+  ktp_uploads:
+    driver: local
+
+networks:
+  ktp-network:
+    driver: bridge

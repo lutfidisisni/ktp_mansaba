@@ -37,8 +37,8 @@ const CardPreviewRenderer: React.FC<CardPreviewRendererProps> = ({
     // For now, let's assume if it's not data/http, it's already a full URL or needs to be.
     // The backend controller for card background upload returns a relative path like 'uploads/card_backgrounds/filename.jpg'
     // So, it needs to be prefixed by ASSET_BASE_URL defined in GlobalContext (or a similar constant here)
-    const ASSET_BASE_URL_LOCAL = 'https://apiktp.manubanyuputih.id'; 
-    return `${ASSET_BASE_URL_LOCAL}/${bgUrl.replace(/^\//, '')}`;
+    const ASSET_BASE_URL_LOCAL = import.meta.env.VITE_ASSET_BASE_URL !== undefined ? import.meta.env.VITE_ASSET_BASE_URL : ''; 
+    return ASSET_BASE_URL_LOCAL ? `${ASSET_BASE_URL_LOCAL}/${bgUrl.replace(/^\//, '')}` : `/${bgUrl.replace(/^\//, '')}`;
   };
   
   const [draggingElement, setDraggingElement] = React.useState<string | null>(null);
