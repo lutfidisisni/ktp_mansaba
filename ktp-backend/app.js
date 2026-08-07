@@ -53,13 +53,17 @@ app.use((err, req, res, next) => {
   });
 });
 
+const { autoSeedDatabase } = require('./autoSeed');
+
 // Sinkronisasi database dan jalankan server
 async function startServer() {
   try {
-    // await sequelize.sync({ alter: true }); // Hati-hati dengan alter: true di production
     await sequelize.authenticate();
     console.log('Koneksi ke database berhasil.');
     
+    // Otomatis seeding jika database baru pertama kali dijalankan / kosong
+    await autoSeedDatabase();
+
     app.listen(PORT, () => {
       console.log(`Server KTS Backend berjalan di http://localhost:${PORT}`);
     });
