@@ -10,6 +10,7 @@ import AdminManageStudentsPage from './pages/admin/StudentsPage';
 import AdminUploadPhotosPage from './pages/admin/PhotosPage';
 import AdminAiPhotoGeneratorPage from './pages/admin/AiPhotoGeneratorPage'; // Import new page
 import AdminCardSettingsPage from './pages/admin/CardSettingsEditorPage';
+import AdminBackupRestorePage from './pages/admin/BackupRestorePage';
 import AdminPrintSelectionPage from './pages/admin/PrintSelectionPage';
 import AdminPrintLabelsPage from './pages/admin/PrintLabelsPage'; 
 import PublicStudentCardLookupPage from './pages/public/StudentCardLookupPage';
@@ -153,6 +154,7 @@ const App: React.FC = () => {
                   <Route path="master/foto" element={<AdminUploadPhotosPage />} />
                   <Route path="master/ai-foto" element={<AdminAiPhotoGeneratorPage />} /> 
                   <Route path="pengaturan" element={<AdminCardSettingsPage />} />
+                  <Route path="backup-restore" element={<AdminBackupRestorePage />} />
                   <Route path="cetak" element={<AdminPrintSelectionPage />} />
                   <Route path="cetak-label" element={<AdminPrintLabelsPage />} /> 
                   <Route path="*" element={<Navigate to="dashboard" replace />} />

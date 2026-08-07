@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Users, BookOpen, Image as ImageIcon, Settings, Printer, LogOut, ChevronLeft, ChevronRight, GraduationCap, Pin, Tags, Sparkles } from 'lucide-react'; // Added Sparkles icon
+import { Home, Users, BookOpen, Image as ImageIcon, Settings, Printer, LogOut, ChevronLeft, ChevronRight, GraduationCap, Pin, Tags, Sparkles, Database } from 'lucide-react'; // Added Sparkles and Database icon
 import { useGlobal } from '../contexts/GlobalContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -67,6 +67,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isPinned, togglePin }) => {
       name: 'Pengaturan',
       items: [
         { to: '/admin/pengaturan', icon: <Settings size={20} />, label: 'Pengaturan Kartu' },
+        { to: '/admin/backup-restore', icon: <Database size={20} />, label: 'Backup & Restore' },
       ]
     },
     {

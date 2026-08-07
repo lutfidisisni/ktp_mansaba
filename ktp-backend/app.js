@@ -12,6 +12,7 @@ const classRoutes = require('./routes/classRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const photoRoutes = require('./routes/photoRoutes');
 const cardSettingsRoutes = require('./routes/cardSettingsRoutes');
+const backupRoutes = require('./routes/backupRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3006;
@@ -20,8 +21,8 @@ const PORT = process.env.PORT || 3006;
 // Konfigurasi CORS yang lebih spesifik jika diperlukan, misal:
 // app.use(cors({ origin: 'http://localhost:3000' })); // Ganti dengan URL frontend Anda
 app.use(cors()); 
-app.use(express.json({ limit: '10mb' })); // Untuk parsing application/json, tambah limit jika perlu untuk base64 image
-app.use(express.urlencoded({ extended: true, limit: '10mb' })); // Untuk parsing application/x-www-form-urlencoded
+app.use(express.json({ limit: '50mb' })); // Untuk parsing application/json, ditambah limit untuk restore backup besar
+app.use(express.urlencoded({ extended: true, limit: '50mb' })); // Untuk parsing application/x-www-form-urlencoded
 
 // Menyajikan file statis dari folder 'uploads' (jika gambar disimpan di server)
 // Pastikan folder 'uploads' ada di root direktori backend
@@ -33,6 +34,7 @@ app.use('/api/v1/classes', classRoutes);
 app.use('/api/v1/students', studentRoutes);
 app.use('/api/v1/photos', photoRoutes);
 app.use('/api/v1/card-settings', cardSettingsRoutes);
+app.use('/api/v1/backup', backupRoutes);
 
 // Basic route
 app.get('/', (req, res) => {

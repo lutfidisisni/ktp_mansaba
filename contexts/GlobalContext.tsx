@@ -80,6 +80,8 @@ interface GlobalContextType {
   isInitialLoading: boolean;
   fetchInitialData: () => Promise<void>;
   getToken: () => string | null;
+  exportBackupJSON: () => Promise<any>;
+  restoreBackupJSON: (payload: any, mode?: 'replace' | 'merge') => Promise<any>;
 }
 
 const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
@@ -542,6 +544,28 @@ export const GlobalProvider: React.FC<{children: React.ReactNode}> = ({ children
 
   const getToken = () => token;
 
+  const exportBackupJSON = async (): Promise<any> => {
+    try {
+      const response = await apiFetch('/backup/export', { method: 'GET' });
+      return response;
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const restoreBackupJSON = async (payload: any, mode: 'replace' | 'merge' = 'replace'): Promise<any> => {
+    try {
+      const response = await apiFetch('/backup/restore', {
+        method: 'POST',
+        body: JSON.stringify({ ...payload, mode })
+      });
+      await fetchInitialData();
+      return response;
+    } catch (error) {
+      return null;
+    }
+  };
+
   return (
     <GlobalContext.Provider value={{ 
       currentUser, isAuthenticated, login, logout, 
@@ -550,6 +574,7 @@ export const GlobalProvider: React.FC<{children: React.ReactNode}> = ({ children
       cardSettings, updateCardSettings, uploadCardBackground,
       uploadStudentPhoto, deleteStudentPhoto, getResolvedStudentPhotoUrl,
       isLoading, isInitialLoading, fetchInitialData, getToken,
+      exportBackupJSON, restoreBackupJSON,
     }}>
       {children}
     </GlobalContext.Provider>
