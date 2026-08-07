@@ -1,0 +1,27 @@
+
+{
+  "development": {
+    "username": "ktp_db",
+    "password": "hPb4MhBA3aCErd8s",
+    "database": "ktp_db",
+    "host": "62.72.7.236",
+    "dialect": "mysql",
+    "logging": true
+  },
+  "test": {
+    "username": "ktp_db",
+    "password": "hPb4MhBA3aCErd8s",
+    "database": "ktp_db",
+    "host": "62.72.7.236",
+    "dialect": "mysql",
+    "logging": false
+  },
+  "production": {
+    "username": "ktp_db",
+    "password": "hPb4MhBA3aCErd8s",
+    "database": "ktp_db",
+    "host": "62.72.7.236",
+    "dialect": "mysql",
+    "logging": false
+  }
+}
