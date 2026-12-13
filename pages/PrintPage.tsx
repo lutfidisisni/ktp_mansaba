@@ -160,8 +160,11 @@ const PrintPage: React.FC = () => {
     const MAX_CARDS_PER_PAGE_PDF = source === 'public' ? 1 : CARDS_PER_PAGE_ADMIN;
     const contentBlockWidthMm = CARD_WIDTH_MM * 2 + GAP_HORIZONTAL_MM;
     const pageMarginX = (A4_WIDTH_MM - contentBlockWidthMm) / 2;
-    const pageMarginTopMm = source === 'admin' ? 13 : 15;
-    const pageMarginBottomMm = source === 'admin' ? 10 : 15;
+    // 5 kartu admin: 5 x 56mm + 4 x 1mm jarak = 284mm. Margin atas 6mm
+    // membuat baris kelima berakhir di 290mm (sisa 7mm di bawah), jadi
+    // muat 5 per halaman A4 tanpa mengubah ukuran kartu.
+    const pageMarginTopMm = source === 'admin' ? 6 : 15;
+    const pageMarginBottomMm = source === 'admin' ? 6 : 15;
 
     let currentY = pageMarginTopMm;
     let studentCounter = 0;
@@ -305,8 +308,8 @@ const PrintPage: React.FC = () => {
 
   const contentBlockWidthCm = CARD_PHYSICAL_WIDTH_CM * 2 + (HORIZONTAL_GAP_BETWEEN_CARD_FACES_MM / 10); 
   const horizontalPaddingCm = (21 - contentBlockWidthCm) / 2; 
-  const pageTopMarginCm = source === 'admin' ? 1.3 : 1.5;
-  const pageBottomMarginCm = source === 'admin' ? 1.0 : 1.5;
+  const pageTopMarginCm = source === 'admin' ? 0.6 : 1.5;
+  const pageBottomMarginCm = source === 'admin' ? 0.6 : 1.5;
   const pageContainerAlignItems: 'center' | 'flex-start' = source === 'public' ? 'flex-start' : 'center';
   const verticalGapDisplayCm = VERTICAL_GAP_BETWEEN_CARD_SETS_MM / 10;
 
